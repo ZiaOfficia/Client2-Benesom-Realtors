@@ -1,29 +1,35 @@
 @import "tailwindcss";
 
+/* Palette taken from the Benesom Realtors logo:
+   gold #E19F49 (building outline) · charcoal #4B4B4B (lettering) · white (background) */
 @theme {
   --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
-  --color-navy-950: #06122a;
-  --color-navy-900: #0b1f3a;
-  --color-navy-800: #132c50;
-  --color-navy-700: #1d3b66;
-  --color-gold-300: #ecd193;
-  --color-gold-400: #e0bb6a;
-  --color-gold-500: #d4a84f;
-  --color-gold-600: #b88a33;
-  --color-cream: #faf7f0;
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --color-ink-950: #1d1d1d;
+  --color-ink-900: #262626;
+  --color-ink-800: #333333;
+  --color-ink-700: #4b4b4b;
+  --color-ink-500: #767676;
+  --color-gold-300: #f3cf9c;
+  --color-gold-400: #ebb46c;
+  --color-gold-500: #e19f49;
+  --color-gold-600: #c9852f;
+  --color-gold-700: #9c6320;
+  --color-cream: #fbf8f3;
 }
 
 html { scroll-behavior: smooth; }
-body { @apply bg-cream text-navy-900 font-sans antialiased; }
-::selection { background: var(--color-gold-400); color: var(--color-navy-950); }
+body { @apply bg-white text-ink-700 font-sans antialiased; }
+::selection { background: var(--color-gold-400); color: var(--color-ink-950); }
 
 .gold-text {
   background: linear-gradient(120deg, var(--color-gold-300), var(--color-gold-500) 50%, var(--color-gold-600));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+/* the thin gold rule under the logo building, reused as a divider */
+.gold-rule { height: 2px; background: linear-gradient(90deg, transparent, var(--color-gold-500) 20%, var(--color-gold-500) 80%, transparent); }
 .swiper-pagination-bullet { background: var(--color-gold-500) !important; }
 .grain::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06;
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

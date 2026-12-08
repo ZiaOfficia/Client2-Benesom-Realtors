@@ -5,17 +5,21 @@ export const company = {
   phone: '+91 98384 40031',
   phoneRaw: '+919838440031',
   whatsapp: '919838440031',
-  address: 'Ganney Ka Purwa, Adil Nagar, Lucknow, Uttar Pradesh',
-  mapQuery: 'Ganney Ka Purwa, Adil Nagar, Lucknow',
+  email: 'abuzar.ahmad2009@gmail.com',
+  address: '2nd Floor, Beam Hospital, NH 230, Pratap Nagar, Lucknow 226022, UP, India',
+  mapQuery: 'Beam Hospital, Pratap Nagar, Lucknow 226022',
+  site: 'Ganney Ka Purwa, Adil Nagar, Lucknow',
   hours: 'Mon – Sun · 10:00 AM – 7:00 PM',
 }
 
-const u = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`
+export const img = (name) => `${import.meta.env.BASE_URL}images/${name}`
+export const logo = img('logo.png')
+export const logoLight = img('logo-light.png')
 
 export const heroSlides = [
-  u('photo-1600596542815-ffad4c1539a9'),
-  u('photo-1600585154340-be6161a56a0c'),
-  u('photo-1512917774080-9991f1c4c750'),
+  img('plotted-land-wide.jpg'),
+  img('built-house-on-site.jpg'),
+  img('plot-boundary-palms.jpg'),
 ]
 
 // ⚠️ Placeholder figures — replace with your real numbers before going live.
@@ -27,9 +31,22 @@ export const stats = [
 ]
 
 export const propertyTypes = [
-  { title: 'Residential Plots', tag: 'Build your dream', img: u('photo-1500382017468-9049fed747ef'), desc: 'Well-located plots in and around Adil Nagar with verified papers and clear access roads.' },
-  { title: 'Independent Houses', tag: 'Ready to move', img: u('photo-1564013799919-ab600027ffc6'), desc: 'Family homes and villas across Lucknow — new builds and resale, matched to your budget.' },
-  { title: 'Apartments & Flats', tag: '1, 2 & 3 BHK', img: u('photo-1545324418-cc1a3fa10c00'), desc: 'Modern flats in gated societies with parking, security and everyday amenities nearby.' },
-  { title: 'Commercial Spaces', tag: 'Grow your business', img: u('photo-1497366216548-37526070297c'), desc: 'Shops, offices and showrooms on busy roads with strong footfall and good visibility.' },
-  { title: 'Rentals & Leasing', tag: 'Hassle-free', img: u('photo-1560448204-e02f11c3d0e2'), desc: 'Find a tenant or a home to rent, with agreements and police verification handled for you.' },
+  { title: 'Residential Plots', tag: 'Build your dream', img: img('plotted-land-wide.jpg'), desc: 'Demarcated plots on open, level land with internal roads already laid out.' },
+  { title: 'Gated Plots', tag: 'Boundary & greenery', img: img('plot-boundary-palms.jpg'), desc: 'Plots with brick boundary, fencing and palm-lined edges for a secure, green setting.' },
+  { title: 'Independent Houses', tag: 'Ready to move', img: img('built-house-on-site.jpg'), pos: 'object-[85%_center]', desc: 'Families are already living on site — see finished homes before you decide.' },
+  { title: 'Construction Support', tag: 'Plot + house', img: img('house-under-construction.jpg'), desc: 'Buy a plot and build with us — homes are going up right now on the project.' },
+  { title: 'Internal Roads', tag: 'Well connected', img: img('plots-internal-road.jpg'), desc: 'Every plot opens onto an internal road with electricity poles already in place.' },
+]
+
+// Gallery — `render: true` labels 3D visuals so buyers know they are illustrations.
+export const gallery = [
+  { src: img('plotted-land-wide.jpg'), title: 'Plotted land with laid-out roads', span: 'md:col-span-2 md:row-span-2' },
+  { src: img('built-house-on-site.jpg'), title: 'Finished home on site', pos: 'object-[85%_center]' },
+  { src: img('house-under-construction.jpg'), title: 'Houses under construction' },
+  { src: img('kids-play-area-render.jpg'), title: "Kids' play area", render: true, span: 'md:col-span-2' },
+  { src: img('plot-boundary-palms.jpg'), title: 'Boundary wall & palm trees', span: 'md:row-span-2' },
+  { src: img('floor-plan-render.jpg'), title: 'Sample 2 BHK floor plan', render: true, span: 'md:col-span-2' },
+  { src: img('temple-nearby.jpg'), title: 'Temple close by', span: 'md:row-span-2' },
+  { src: img('plots-internal-road.jpg'), title: 'Internal road & electricity poles' },
+  { src: img('green-surroundings-peacock.jpg'), title: 'Peacocks in the green surroundings' },
 ]

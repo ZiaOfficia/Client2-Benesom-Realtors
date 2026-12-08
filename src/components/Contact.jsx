@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Phone, MapPin, Clock, MessageCircle, Send } from 'lucide-react'
+import { Phone, MapPin, Clock, MessageCircle, Send, Mail, LandPlot } from 'lucide-react'
 import { company } from '../data'
 import { Reveal, SectionTitle } from './ui'
 
@@ -15,15 +15,17 @@ export default function Contact() {
   const info = [
     { icon: Phone, label: 'Call us', value: company.phone, href: `tel:${company.phoneRaw}` },
     { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with us instantly', href: `https://wa.me/${company.whatsapp}` },
-    { icon: MapPin, label: 'Visit our office', value: company.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}` },
+    { icon: Mail, label: 'Email', value: company.email, href: `mailto:${company.email}` },
+    { icon: MapPin, label: 'Office', value: company.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}` },
+    { icon: LandPlot, label: 'Project site', value: company.site, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.site)}` },
     { icon: Clock, label: 'Office hours', value: company.hours },
   ]
   return (
-    <section id="contact" className="grain relative overflow-hidden bg-navy-950 py-24 md:py-32">
+    <section id="contact" className="grain relative overflow-hidden bg-ink-950 py-24 md:py-32">
       <div className="absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-gold-500/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-2">
         <div>
-          <SectionTitle light eyebrow="Get in touch" title={<>Let's find your <span className="italic gold-text">perfect property</span></>} sub="Call, WhatsApp or drop by our office in Adil Nagar. We usually reply within the hour." />
+          <SectionTitle light eyebrow="Get in touch" title={<>Let's find your <span className="gold-text">perfect property</span></>} sub="Call, WhatsApp, email or drop by our office in Pratap Nagar. We usually reply within the hour." />
           <div className="mt-10 space-y-4">
             {info.map(({ icon: Icon, label, value, href }, i) => {
               const Tag = href ? 'a' : 'div'
@@ -31,7 +33,7 @@ export default function Contact() {
                 <Reveal key={label} i={i}>
                   <Tag href={href} target={href?.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-gold-500/40">
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gold-500/15 text-gold-400"><Icon size={22} /></span>
-                    <span><span className="block text-xs uppercase tracking-wider text-white/50">{label}</span><span className="mt-0.5 block font-medium text-white">{value}</span></span>
+                    <span><span className="block text-xs uppercase tracking-wider text-white/50">{label}</span><span className="mt-0.5 block break-all font-medium text-white sm:break-normal">{value}</span></span>
                   </Tag>
                 </Reveal>
               )
@@ -45,12 +47,12 @@ export default function Contact() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <input required value={f.name} onChange={set('name')} placeholder="Your name" className={input} />
               <input required type="tel" value={f.phone} onChange={set('phone')} placeholder="Phone number" className={input} />
-              <select value={f.need} onChange={set('need')} className={`${input} sm:col-span-2 [&>option]:text-navy-900`}>
+              <select value={f.need} onChange={set('need')} className={`${input} sm:col-span-2 [&>option]:text-ink-900`}>
                 {['Buy a property', 'Sell a property', 'Rent / Lease', 'Investment advice', 'Home loan help'].map((o) => <option key={o}>{o}</option>)}
               </select>
               <textarea rows={4} value={f.msg} onChange={set('msg')} placeholder="Tell us about your requirement (area, budget, size...)" className={`${input} resize-none sm:col-span-2`} />
             </div>
-            <button className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gold-500 py-4 font-semibold text-navy-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400">Send Enquiry <Send size={18} className="transition group-hover:translate-x-1" /></button>
+            <button className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gold-500 py-4 font-semibold text-ink-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400">Send Enquiry <Send size={18} className="transition group-hover:translate-x-1" /></button>
           </form>
         </Reveal>
       </div>
